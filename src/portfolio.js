@@ -7,7 +7,7 @@ const about = {
   name: 'Huynh Quoc Tien',
   role: 'Software Engineer | Full-Stack Developer',
   description:
-    'Software Engineer with a solid foundation in computer science and hands-on experience developing high-performance, real-time web systems and automated enterprise workflows. Proficient in Node.js, NestJS, TypeScript, PostgreSQL, MongoDB, Redis, and Next.js/React, with a proven track record in resolving concurrency/race-condition challenges, designing clean Hexagonal Architecture, optimizing database operations, and automating CI/CD deployments with Docker. Strong advocate for clean architecture, automated testing, and scalable product delivery.',
+    'Software Engineering graduate who builds web applications that help people book appointments, submit workplace safety reports, and manage online tournaments. Experienced in frontend development and backend services, with hands-on project experience delivering software used by real customers. Skilled in Node.js, TypeScript, React, and relational databases.',
   resume: 'My_Resume.pdf',
   social: {
     linkedin: 'https://linkedin.com/in/huynhquoctienn',
@@ -24,11 +24,11 @@ const experience = [
     location: 'Ho Chi Minh City, Vietnam',
     date: 'Dec 2025 – May 2026',
     details: [
-      'Engineered a full-stack booking platform for chip-equipped driving test simulations using NestJS, Next.js 15 (App Router), Prisma, and PostgreSQL.',
-      'Eliminated double-booking and race conditions by implementing a real-time slot-locking mechanism with Redis and Socket.io, broadcasting slot status with sub-100ms latency.',
-      'Designed automated cron workers using @nestjs/schedule to auto-release expired pending reservations (15-min TTL), improving vehicle utilization and reducing slot holding idle time.',
-      'Built an intuitive time-slot grid UI with Next.js 15 and Tailwind CSS, enabling real-time slot state reflection and seamless multi-vehicle schedule tracking.',
-      'Integrated automated VietQR dynamic payment payload generation and secured role-based access control (RBAC) via JWT and custom Guards.',
+      'Delivered a booking website for chip-equipped driving test simulations, used by customers to choose and reserve available test times and vehicles.',
+      'Prevented double bookings by locking a slot when a booking starts and broadcasting availability updates in real time (under 100 ms).',
+      'Automatically released unpaid reservations after 15 minutes, returning unused test slots to the schedule.',
+      'Built a visual schedule for customers and staff to compare slots across vehicles, and generated VietQR payment details automatically.',
+      'Protected customer and staff actions with secure sign-in and role-based access control.',
     ],
   },
   {
@@ -37,12 +37,11 @@ const experience = [
     location: 'Ho Chi Minh City, Vietnam',
     date: 'May 2025 – Nov 2025',
     details: [
-      'Developed core enterprise modules for a labor safety reporting system, reducing manual reporting time by 30% using NestJS, TypeORM, and PostgreSQL.',
-      'Architected modular RESTful APIs with DTO/Service patterns and secured endpoints using JWT and custom Guards.',
-      'Automated file processing by integrating Multer-S3 with MinIO, implementing an auto-cleanup service for outdated files.',
-      'Engineered management modules for user-roles, report configuration, and enterprise approval workflows.',
-      'Integrated Nodemailer for automated email notifications, improving user communication efficiency.',
-      'Documented API endpoints using Swagger/OpenAPI, facilitating a 20% faster frontend integration.',
+      'Built backend features for a workplace safety reporting system, helping businesses submit reports online and administrators review submissions; manual reporting time fell by 30%.',
+      'Created sign-in, email password recovery, business and user management, role permissions, report setup, and report submission and review features.',
+      'Designed the database and implemented secure sign-in and access checks so users could perform only actions allowed for their role.',
+      'Automated email notifications and file handling, including removal of outdated files, reducing routine follow-up and storage work.',
+      'Provided API instructions and examples through Swagger and Postman, helping the frontend team integrate with the backend 20% faster.',
     ],
   },
 ]
@@ -51,82 +50,62 @@ const projects = [
   {
     name: 'Ecommerce Affiliate & Cashback System',
     description:
-      'Architected and delivered an automated affiliate and cashback system; currently responsible for end-to-end system maintenance, performance optimization, and feature expansions. Engineered clean Hexagonal Architecture (Ports & Adapters) with Awilix IoC container, decoupling core domain logic from messaging and e-commerce platforms. Developed multi-channel chatbot integration for Telegram and Zalo Web, building a custom Chrome Extension (MV3) to hook WebSockets, decrypt AES-GCM payloads, and bypass bot detection. Implemented automated cashback pipeline with anti-fraud cart-mismatch validation, commission splitting calculation, Jimp/jsQR VietQR decoding, dynamic payout generation, and Docker + GitLab CI/CD (99.9% uptime).',
+      'Built and launched a personal shopping affiliate and cashback service with a collaborator. Connects to Telegram and Zalo for shopping links and cashback updates, automates cashback calculations, commission sharing, and order checks, and includes VietQR tools for customer payouts. Maintained with automated deployment and monitoring; 99.9% uptime.',
     stack: [
       'Node.js',
       'MongoDB',
       'Awilix (IoC)',
-      'Hexagonal Architecture',
       'Socket.io',
       'Chrome Extension MV3',
-      'Telegram Bot',
+      'Telegram',
+      'Zalo',
       'Docker',
-      'GitLab CI/CD',
     ],
     telegram: 'https://t.me/san_xu_bot',
     livePreview: 'https://t.me/san_xu_bot',
     sourceCode: '',
+    date: 'Aug 2026 – Present',
   },
   {
     name: 'Swarm.io - Multiplayer .io Game',
     description:
-      'Developed an endless real-time multiplayer .io game, achieving 60 FPS performance for 50+ concurrent players in a dynamic shared map. Engineered server-authoritative game state loops in Node.js at 60 ticks/s, eliminating client-side desync and preventing cheating. Implemented 2D spatial grid partitioning collision detection, optimizing damage calculations from O(N^2) to O(N). Scaled real-time communication by integrating Redis Pub/Sub, cutting message latency by 50% (sub-50ms) for active users, with a responsive ReactJS UI and Linear Interpolation (LERP) for seamless rendering.',
-    stack: [
-      'ReactJS',
-      'Node.js',
-      'Socket.io',
-      'Redis Pub/Sub',
-      'Canvas',
-      'WebSockets',
-    ],
+      'Built a real-time multiplayer arena game running at 60 FPS for more than 50 players on one map. The server controls game rules and sends updates 60 times per second. Grouping players by nearby map areas reduced collision checks, and update delivery time was cut by 50% to under 50 ms.',
+    stack: ['ReactJS', 'Node.js', 'Socket.io', 'Redis', 'Canvas'],
     sourceCode: 'https://gitlab.com/HuynhQuocTien/swarm.io',
-    livePreview: '',
+    livePreview: 'https://swarm-io-w0qj.onrender.com/',
+    date: 'Jun 2026 – Present',
   },
   {
     name: 'Esports Tournament Management Platform',
     description:
-      'Architected a comprehensive esports platform, supporting 100+ concurrent tournaments with multi-role access control. Automated bracket generation for Single and Double Elimination formats, reducing manual administrative setup time by 80%. Implemented real-time match synchronization using Redis Pub/Sub and WebSockets, ensuring sub-100ms latency for bracket updates. Optimized PostgreSQL performance for hierarchical tournament data by applying recursive Common Table Expressions (CTEs) and indexing. Containerized the stack with Docker and deployed an automated CI/CD pipeline using GitHub Actions, cutting deployment time by 50%.',
-    stack: [
-      'NestJS',
-      'ReactJS',
-      'PostgreSQL',
-      'Redis Pub/Sub',
-      'WebSockets',
-      'Docker',
-      'GitHub Actions',
-      'CI/CD',
-    ],
+      'Built a platform for organizers to create esports tournaments, manage teams, and follow match results, supporting more than 100 tournaments at once. Automatically generated schedules for two common formats, reducing setup time by 80%, and synchronized match results and brackets in real time in under 100 ms. Automated releases to reduce deployment time by 50%.',
+    stack: ['ReactJS', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'CI/CD'],
     sourceCode: 'https://github.com/HuynhQuocTien/esports-tournament-platform',
-    livePreview: '',
+    livePreview: 'https://etp-frontend-gamma.vercel.app/',
+    date: 'Jul 2025 – Jan 2026',
   },
   {
     name: 'Multiplayer Real-Time Tetris Game',
     description:
-      'Developed a real-time multiplayer Tetris game, supporting 10+ simultaneous players per room with sub-50ms synchronization latency. Implemented server-side 7-Bag PRNG piece sequence generator, ensuring 100% state consistency across all clients. Managed server-side game state with dynamically increasing difficulty levels, knockout logic, and real-time garbage line attack system. Applied Clean Code and HOCs in ReactJS to improve component reusability by 25%, and configured automated CI/CD pipelines.',
-    stack: [
-      'ReactJS',
-      'Node.js',
-      'Socket.io',
-      'WebSockets',
-      'Clean Code',
-      'CI/CD',
-    ],
+      'Built a multiplayer Tetris game for rooms of 10 or more players, keeping game updates in sync in under 50 ms. The server selects and shares each piece sequence so players see the same game state, with rising difficulty, knockouts, and attack lines.',
+    stack: ['ReactJS', 'Node.js', 'Socket.io', 'CI/CD'],
     sourceCode: 'https://gitlab.com/HuynhQuocTien/tetris-game',
-    livePreview: '',
+    livePreview: 'https://tetris-game-fe.onrender.com',
+    date: 'Sep 2025 – Nov 2025',
   },
   {
     name: 'Ecommerce Website',
     description:
-      'Built a full-featured e-commerce platform with product cataloging, shopping cart, and order processing, supporting 500+ daily requests. Designed a secure user authentication system with RBAC, ensuring 100% protection of user data access. Integrated MSSQL database with composite indexing, achieving sub-200ms product search times. Optimized server performance by implementing asynchronous operations in ASP.NET, reducing average page load time by 30%.',
-    stack: ['ReactJS', 'ASP.NET', 'C#', 'MSSQL', 'Socket.io', 'RESTful API'],
+      'Built an online store where customers can browse products, manage a cart, and place orders; it handled more than 500 requests per day. Added role-based account access and database indexes that returned product searches in under 200 ms. Reduced average page load time by 30% with asynchronous server operations.',
+    stack: ['C#', 'ASP.NET', 'MSSQL', 'ReactJS', 'Socket.io'],
     sourceCode: 'https://github.com/HuynhQuocTien/e-commerce-website.git',
-    livePreview: '',
+    date: 'Oct 2024 – Dec 2024',
   },
 ]
 
 const skills = [
   {
-    category: 'Backend & Architecture',
+    category: 'Backend',
     items: [
       'NestJS',
       'TypeScript',
@@ -141,18 +120,18 @@ const skills = [
     ],
   },
   {
-    category: 'Frontend Development',
+    category: 'Frontend',
     items: [
       'ReactJS',
       'Next.js 15 (App Router)',
-      'Tailwind CSS',
       'HTML5 / CSS3',
+      'Tailwind CSS',
       'Ant Design',
       'Responsive Web Design',
     ],
   },
   {
-    category: 'Databases & Caching',
+    category: 'Database',
     items: [
       'PostgreSQL',
       'MongoDB',
@@ -183,10 +162,6 @@ const education = [
     location: 'Ho Chi Minh City, Vietnam',
     date: '2021 – 2026',
     gpa: '2.89 / 4.0',
-    details: [
-      'Focused on Computer Science fundamentals, Software Architecture, Distributed Systems, and Advanced Database Management.',
-      'Key Coursework: Data Structures & Algorithms, Object-Oriented Programming (OOP), Database Systems, Web Engineering, Software Quality Assurance & Testing.',
-    ],
   },
 ]
 

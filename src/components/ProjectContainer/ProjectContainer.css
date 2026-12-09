@@ -21,6 +21,13 @@
   margin-bottom: 0.8em;
 }
 
+.project__date {
+  margin: -0.45em 0 0.8em;
+  color: var(--clr-fg-alt);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
 .project__description {
   margin-top: 0.5em;
   line-height: 1.65;

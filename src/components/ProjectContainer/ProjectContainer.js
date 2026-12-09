@@ -35,6 +35,7 @@ const ProjectContainer = ({ project }) => {
     <div className='project'>
       <div>
         <h3 className='project__title'>{project.name}</h3>
+        {project.date && <p className='project__date'>{project.date}</p>}
         <p className='project__description'>{project.description}</p>
       </div>
 

@@ -8,9 +8,8 @@ const Contact = () => {
     <section className='section contact center' id='contact'>
       <h2 className='section__title'>Get In Touch</h2>
       <p className='contact__desc'>
-        I am actively seeking Software Engineer and Full-Stack / Backend
-        Developer opportunities. Whether you have an inquiry, a project
-        collaboration in mind, or just want to connect, my inbox is always open!
+        Feel free to get in touch about a project, collaboration, or just to
+        connect.
       </p>
       <div className='contact__actions center'>
         {contact.email && (
