@@ -44,6 +44,17 @@ const experience = [
       'Provided API instructions and examples through Swagger and Postman, helping the frontend team integrate with the backend 20% faster.',
     ],
   },
+  {
+    title: 'IT Technician (Network & Computer Installation)',
+    company: 'Dai Duong Informatics Company (Tin Hoc Dai Duong)',
+    location: 'Ho Chi Minh City, Vietnam',
+    date: 'Jul 2024 – Jan 2025',
+    details: [
+      'Configured customer local networks and terminated Ethernet cables, applying company training to support reliable on-site connectivity.',
+      'Installed and configured computer workstations at primary and secondary schools, preparing classroom equipment for use by teachers and students.',
+      "Worked with senior technicians and followed company procedures to complete on-site equipment installations.",
+    ],
+  },
 ]
 
 const projects = [
